@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title><%= title %></title>
+        <link rel="stylesheet" href="/css/style.css">
+        <link rel="stylesheet" href="/css/upgrade.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    </head>
+    <body>
+        <main class="auth-shell">
+            <section class="auth-card">
+                <div class="brand-mark"><img src="/icon/favicon.png" style="max-width: 100%;" alt=""></div>
+                <h1>Letter Tracker</h1>
+                <p class="muted">Secure staff access</p>
+                <form id="loginForm">
+                    <label>Username or email</label>
+                    <input name="identifier" placeholder="Enter username or email" autocomplete="username" required>
+                    <label>Password</label>
+                    <input name="password" value="4jB}Yvz6SP]Xf!3" type="password" placeholder="Enter Password" autocomplete="current-password" required minlength="1">
+                    <button type="submit">Sign in</button>
+                </form>
+                <div class="auth-divider">OR USE BIOMETRICS</div>
+                <button class="secondary" id="passkeyLogin" type="button">
+                    <span aria-hidden="true"><i class="fa-solid fa-fingerprint"></i></span> Sign in with fingerprint, face or passkey
+                </button>
+                <p id="authMessage" class="form-message" role="status"></p>
+                <details id="setupPanel" hidden>
+                    <summary>First-time administrator setup</summary>
+                    <form id="setupForm">
+                        <label>Bootstrap token</label>
+                        <input name="bootstrapToken" required>
+                        <label>Administrator name</label>
+                        <input name="displayName" required>
+                        <label>Username</label>
+                        <input name="username" required>
+                        <label>Email</label>
+                        <input name="email" type="email">
+                        <label>Password (12+ characters)</label>
+                        <input name="password" type="password" minlength="12" required>
+                        <button>Create administrator</button>
+                    </form>
+                </details>
+                <!-- <p class="muted small">Passkeys require HTTPS (except localhost) and a supported browser/device.</p> -->
+            </section>
+        </main>
+        <script src="/vendor/webauthn/index.umd.min.js"></script>
+        <script src="/js/login.js"></script>
+    </body>
+    </html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clerk Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" /><link rel="stylesheet" href="/css/upgrade.css" />
+  <link rel="shortcut icon" href="/icon/favicon.png" type="image/x-icon">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🗂️ Clerk Dashboard</h1>
+    <span class="badge">Role: CLERK</span>
+  <div class="toolbar"><a href="/calendar">Deadlines & calendar</a><button class="secondary" data-register-passkey>Register passkey</button><button class="secondary" data-logout>Sign out</button></div></header>
+
+  <main class="container grid">
+    <!-- Submit new letter -->
+    <section class="card">
+      <h2>Register New Letter</h2>
+      <form id="submit_form">
+        <label>Letter Serial Number</label>
+        <input id="sn" placeholder="Enter Serial number" required />
+        <label>Sender Name</label>
+        <input id="owner_name" placeholder="Enter Sender Name" required />
+        <label>Sender Phone</label>
+        <input id="owner_phone" placeholder="Enter Sender Telephone" required />
+        <label>Sender Email</label>
+        <input type="email" id="owner_email" placeholder="Enter Sender Email" />
+        <label>Subject</label>
+        <input id="subject" placeholder="Enter Subject"  required/>
+        <label>Priority</label>
+        <select id="Priority">
+          <option value="">Select Letter Priority</option>
+          <option value="Urgent">Urgent</option>
+          <option value="Minor">Minor</option>
+          <option value="Normal">Normal</option>
+        </select>
+        <label>Required action (optional)</label><input id="action_required" placeholder="e.g. Respond to event request" />
+        <label>Official deadline (optional)</label><input id="deadline_at" type="datetime-local" />
+        <button type="submit" id="submitBtn">Register Letter</button>
+      </form>
+      <div id="submit-result" class="result"></div>
+    </section>
+
+    <!-- Clerk queue: letters returned to clerk for pickup -->
+    <section class="card">
+      <h2>Clerk Queue</h2>
+      <p class="muted">Letters ready for owner pickup.</p>
+      <div id="clerk-queue"></div>
+    </section>
+  </main>
+
+  <div id="popupOverlay" class="overlay-container">
+        <div class="popup-box">
+          <div id="letter_details">
+            <!-- apip data -->
+          </div>
+        </div>
+    </div>
+
+
+  <script src="/vendor/webauthn/index.umd.min.js"></script><script src="/js/staff-tools.js"></script><script src="/js/clerk.js"></script>
+</body>
+</html>

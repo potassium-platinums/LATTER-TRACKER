@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Letter Tracker</title><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/upgrade.css"><link rel="shortcut icon" href="/icon/favicon.png">
+</head>
+<body class="public-home">
+  <header class="public-nav"><a class="brand-lockup" href="/"><img src="/icon/favicon.png" alt=""><span>Letter Tracker<small>OFFICE CORRESPONDENCE PORTAL</small></span></a><a class="staff-link" href="/login">Staff sign in <span aria-hidden="true">→</span></a></header>
+  <main class="home-wrap">
+    <section class="home-intro"><span class="eyebrow">CORRESPONDENCE, MADE TRANSPARENT</span><h1>Know where your letter is.</h1><p>Follow your correspondence as it moves through the organization, from submission to final response.</p></section>
+    <section class="lookup-card"><div class="lookup-icon" aria-hidden="true">⌕</div><div><h2>Track your letter</h2><p>Enter the reference number provided when your letter was registered.</p></div>
+      <form id="track_form" action="/track" method="get"><label for="sn">Letter reference number</label><div class="lookup-controls"><input id="sn" name="sn" placeholder="e.g. LTR-20261123-0011" autocomplete="off" required><button type="submit" id="trackBtn">Track letter <span aria-hidden="true">→</span></button></div></form>
+      <p class="privacy-note"><span>●</span> Tracking displays workflow progress and does not reveal private contact information.</p>
+    </section>
+    <section class="how-grid"><article><span>01</span><h3>Enter your reference</h3><p>Use the unique serial number given to you by the receiving office.</p></article><article><span>02</span><h3>Follow each stage</h3><p>See completed steps, timestamps and the letter's latest recorded position.</p></article><article><span>03</span><h3>See what comes next</h3><p>Where available, view estimated processing time and official deadlines.</p></article></section>
+    <footer class="public-footer">Official correspondence tracking portal</footer>
+  </main>
+</body></html>
