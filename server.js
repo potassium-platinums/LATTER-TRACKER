@@ -1,0 +1,38 @@
+const express=require('express');
+const path=require('path');
+require('dotenv').config();
+const {initDB,db}=require('./utils/dbhelper');
+const {parseCookies,attachUser,requireAuth,requireRole}=require('./middleware/authenticate');
+const apiRoutes=require('./routes/routes');
+const authRoutes=require('./authentication/authRoutes');
+const {runReminderSweep}=require('./controller/deadlineController');
+
+const app=express();
+const port=Number(process.env.PORT||4000);
+initDB();
+app.disable('x-powered-by');
+app.use((req,res,next)=>{res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('X-Frame-Options','DENY');res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');next();});
+app.set('trust proxy',process.env.TRUST_PROXY==='true'?1:false);
+app.set('view engine','ejs');
+app.set('views',path.join(__dirname,'views'));
+app.use(express.json({limit:'1mb'}));
+app.use(express.urlencoded({extended:true,limit:'1mb'}));
+app.use(parseCookies,attachUser);
+app.use(express.static(path.join(__dirname,'public'),{index:false}));
+app.use('/vendor/webauthn',express.static(path.join(__dirname,'node_modules','@simplewebauthn','browser','dist','bundle')));
+app.use('/auth',authRoutes);
+app.use('/api',apiRoutes);
+app.get('/',(req,res)=>res.render('index',{title:'Letter Tracker'}));
+app.get('/track',(req,res)=>res.render('tracking',{title:'Letter Tracking History',sn:String(req.query.sn||'').slice(0,80)}));
+app.get('/login',(req,res)=>req.user?res.redirect(`/${req.user.role.toLowerCase()}`):res.render('login',{title:'Staff Login'}));
+app.get('/clerk',requireRole('CLERK','ADMIN'),(req,res)=>res.render('clerk',{title:'Clerk Dashboard'}));
+app.get('/pa',requireRole('PA','ADMIN'),(req,res)=>res.render('pa',{title:'PA Dashboard'}));
+app.get('/ceo',requireRole('CEO','ADMIN'),(req,res)=>res.render('ceo',{title:'CEO Dashboard'}));
+app.get('/admin',requireRole('ADMIN'),(req,res)=>res.render('admin',{title:'Administration'}));
+app.get('/calendar',requireAuth,(req,res)=>res.render('calendar',{title:'Deadline Calendar'}));
+app.get('/api/health',(req,res)=>res.json({ok:true,service:'letter-tracker'}));
+app.use((err,req,res,next)=>{console.error(err);res.status(500).json({error:'Unexpected server error.'});});
+// Queue in-app reminders and update deadline state once per minute.
+runReminderSweep();
+setInterval(()=>{try{runReminderSweep();db.prepare("DELETE FROM user_sessions WHERE expires_at<=?").run(new Date().toISOString());}catch(e){console.error('Scheduled maintenance failed:',e);}},60000).unref();
+app.listen(port,()=>console.log(`Letter Tracker listening on http://localhost:${port}`));
